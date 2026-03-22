@@ -10,7 +10,7 @@ if getgenv().ESP_AMMO then
 
 	if itemsFolder then
 		for _, v in pairs(itemsFolder:GetDescendants()) do
-			if v.Name == "ESP_BOX" then
+			if v.Name == "ESP_AMMO" then
 				v:Destroy()
 			end
 		end
@@ -32,7 +32,7 @@ local itemsFolder = workspace:WaitForChild("Map")
 -- REMOVE
 --------------------------------------------------
 local function removeESP(part)
-	local esp = part:FindFirstChild("ESP_BOX")
+	local esp = part:FindFirstChild("ESP_AMMO")
 	if esp then
 		esp:Destroy()
 	end
@@ -51,10 +51,10 @@ local function createESP(tool)
 	local handle = tool:FindFirstChild("Handle")
 	if not handle or not handle:IsA("BasePart") then return end
 
-	if handle:FindFirstChild("ESP_BOX") then return end
+	if handle:FindFirstChild("ESP_AMMO") then return end
 
 	local box = Instance.new("BoxHandleAdornment")
-	box.Name = "ESP_BOX"
+	box.Name = "ESP_AMMO"
 	box.Adornee = handle
 	box.AlwaysOnTop = true
 	box.Size = handle.Size
